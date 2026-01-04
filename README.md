@@ -1,6 +1,6 @@
 # Langflash
 
-This is the repository that contains source code for the [Langflash website](https://Langflash.github.io).
+This is the repository that contains source code for the [Langflash website](https://liylo.github.io/langflash.github.io/).
 
 <!-- If you find Langflash useful for your work please cite: -->
 <!-- ```
