@@ -49,14 +49,14 @@
               Unposed Images</h2>
               <div class="is-size-5 publication-authors">
                 <span class="author-block">
-                  Yilong Liu<sup>1,3</sup>,</span>
+                  Yilong Liu<sup>1,2</sup>,</span>
                 <span class="author-block">
-                  Wanhua Li<sup>1,2</sup>,</span>
+                  Wanhua Li<sup>2</sup>,</span>
                 <span class="author-block">
-                  Chen Zhu-Tian<sup>4</sup>,
+                  Chen Zhu-Tian<sup>3</sup>,
                 </span>
                 <span class="author-block">
-                  Hanspeter Pfister<sup>1</sup>
+                  Hanspeter Pfister<sup>2</sup>
                 </span>
 
               </div>
@@ -90,6 +90,15 @@
                       <span>Code</span>
                     </a>
                   </span>
+                  <!-- Demo Link. -->
+                  <span class="link-block">
+                    <a href="http://your-demo-url.com" class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="fas fa-globe"></i>
+                      </span>
+                      <span>Demo</span>
+                    </a>
+                  </span>
                 </div>
 
               </div>
@@ -103,10 +112,13 @@
     <div class="container is-max-desktop">
       <div class="hero-body">
 
-        <img src="./static/figures/fig1.png" alt="LangFlash teaser" style="width: 100%; height: auto;" />
+        <video autoplay muted loop playsinline controls style="width: 100%; height: auto; border-radius: 12px;">
+          <source src="./static/demo.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
 
         <h2 class="subtitle has-text-centered">
-          <span class="langflash">LangFlash</span> reconstructs 3D semantic Gaussian fields directly from sparse unposed
+          <span class="dnerf">LangFlash</span> reconstructs 3D semantic Gaussian fields directly from sparse unposed
           multi-view images in a single forward pass.
         </h2>
 
@@ -191,33 +203,7 @@
             </h3>
             <img src="./static/figures/vis2.png">
 
-            <div class="video-panel">
-              <div class="video-row">
-                <div class="vbox" id="vboxA">
-                  <button class="nav-btn nav-left" id="btnPrev" aria-label="前一组">
-                    <!-- left chevron -->
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
-                    </svg>
-                  </button>
-                  <video id="videoA" class="main" controls playsinline></video>
-                </div>
 
-                <div class="vbox" id="vboxB">
-                  <button class="nav-btn nav-right" id="btnNext" aria-label="后一组">
-                    <!-- right chevron -->
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" />
-                    </svg>
-                  </button>
-                  <video id="videoB" class="main" controls playsinline></video>
-                </div>
-              </div>
-
-              <div class="pair-row">
-                <div class="dots" id="dots" aria-hidden="true"></div>
-              </div>
-            </div>
 
 
           </div>
@@ -366,100 +352,5 @@
 
   }
 </style>
-
-<script>
-  (function () {
-    const videoList = [
-      "1.mp4", "2.mp4", "3.mp4", "4.mp4",
-      "5.mp4", "6.mp4", "7.mp4", "8.mp4",
-      "9.mp4", "10.mp4", "11.mp4", "12.mp4",
-      "13.mp4", "14.mp4", "15.mp4", "16.mp4",
-      "17.mp4", "18.mp4", "19.mp4", "20.mp4"
-    ];
-    const basePath = "./static/video/";
-    const perPage = 2;
-    let index = 0;
-
-    const el = {
-      videoA: document.getElementById("videoA"),
-      videoB: document.getElementById("videoB"),
-      vboxA: document.getElementById("vboxA"),
-      vboxB: document.getElementById("vboxB"),
-      btnPrev: document.getElementById("btnPrev"),
-      btnNext: document.getElementById("btnNext"),
-      pairIndex: document.getElementById("pairIndex"),
-      dots: document.getElementById("dots")
-    };
-
-    function loadVideos(focus = false) {
-      el.vboxA.classList.add("fading");
-      el.vboxB.classList.add("fading");
-      setTimeout(() => {
-        const srcA = videoList[index] ? basePath + videoList[index] : "";
-        const srcB = videoList[index + 1] ? basePath + videoList[index + 1] : "";
-
-        if (srcA) { el.videoA.src = srcA; el.vboxA.style.display = ""; tryPlay(el.videoA, focus); } else { el.videoA.removeAttribute("src"); el.videoA.load(); el.vboxA.style.display = "none"; }
-        if (srcB) { el.videoB.src = srcB; el.vboxB.style.display = ""; tryPlay(el.videoB, focus); } else { el.videoB.removeAttribute("src"); el.videoB.load(); el.vboxB.style.display = "none"; }
-
-        updateUI();
-        setTimeout(() => { el.vboxA.classList.remove("fading"); el.vboxB.classList.remove("fading"); }, 140);
-      }, 120);
-    }
-
-    function tryPlay(videoEl, focus = false) {
-      try {
-        videoEl.load();
-        const p = videoEl.play();
-        if (p && p.then) p.catch(() => {/* ignore */ });
-        if (focus) videoEl.focus();
-      } catch (e) { }
-    }
-
-    function next() {
-      const maxIndex = Math.max(0, videoList.length - 1);
-      if (index + perPage <= maxIndex) index += perPage;
-      else index = 0;
-      loadVideos(true);
-    }
-    function prev() {
-      if (index - perPage >= 0) index -= perPage;
-      else index = Math.floor((videoList.length - 1) / perPage) * perPage;
-      loadVideos(true);
-    }
-
-    function buildDots() {
-      el.dots.innerHTML = "";
-      const pairs = Math.ceil(videoList.length / perPage);
-      for (let p = 0; p < pairs; p++) {
-        const d = document.createElement("div");
-        d.className = "dot";
-        d.dataset.p = p;
-        el.dots.appendChild(d);
-      }
-    }
-
-    function updateUI() {
-      const dots = el.dots.querySelectorAll(".dot");
-      const pairIndex = Math.floor(index / perPage);
-      dots.forEach((d, i) => d.classList.toggle("active", i === pairIndex));
-      el.pairIndex.textContent = pairIndex + 1;
-    }
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") next();
-      else if (e.key === "ArrowLeft") prev();
-    });
-    el.btnNext.addEventListener("click", next);
-    el.btnPrev.addEventListener("click", prev);
-    el.dots.addEventListener("click", (ev) => {
-      const idx = Array.from(el.dots.children).indexOf(ev.target);
-      if (idx >= 0) { index = idx * perPage; loadVideos(true); }
-    });
-    buildDots();
-    loadVideos();
-    updateUI();
-    window.next = next;
-    window.prev = prev;
-  })();
-</script>
 
 </html>
